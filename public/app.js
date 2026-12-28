@@ -4,7 +4,7 @@ const OPAC = {0:.05,70:.24,50:.44,35:.62,20:.8,5:.96};
 const ZONES = {front:"Front side windows", rear:"Rear side windows", back:"Back window"};
 const COLORS=[["#eef1f3","White"],["#23282e","Black"],["#a9b1b8","Silver"],["#2557b4","Blue"],["#b3202a","Red"],["#eba3bd","Pearl pink"],["#1f7a4d","Green"],["#e8b81e","Yellow"]];
 const LEDS=[["","Off"],["#2f7dff","Blue"],["#ff3b6b","Red"],["#b04dff","Purple"],["#21d07a","Green"],["rainbow","Chameleon"]];
-const state = {veh:"suv", paint:"#eef1f3", wrap:"", tux:true, led:"", ppf:false, remote:false, audio:false, front:0, rear:20, back:20};
+const state = {veh:"suv", paint:"#eef1f3", wrap:"", tux:true, chrome:false, smoke:false, led:"", ppf:false, remote:false, audio:false, front:0, rear:20, back:20};
 let tab="wrap";
 let used = false;
 
@@ -22,6 +22,7 @@ function draw(){
   $("#carBody").innerHTML = `<path class="body" id="paintP" d="${c.body}" fill="${color}" stroke="#0b1524" stroke-opacity=".5" stroke-width="2"/>
   <defs><clipPath id="bc"><path d="${c.body}"/></clipPath><linearGradient id="rb"><stop offset="0" stop-color="#ff3b6b"/><stop offset=".3" stop-color="#ffb21a"/><stop offset=".55" stop-color="#21d07a"/><stop offset=".8" stop-color="#2f7dff"/><stop offset="1" stop-color="#b04dff"/></linearGradient></defs>
   ${state.tux?`<g clip-path="url(#bc)"><rect x="${suv?262:255}" y="30" width="${suv?620:475}" height="${belt-30}" fill="#0c1016"/></g>`:""}<path d="${c.body}" fill="url(#sh)"/>
+  <path d="M${suv?300:300} ${belt+2}H${suv?772:690}" stroke="${state.chrome||state.tux?"#0c1016":"#fff"}" stroke-width="5"/>
   ${state.ppf?`<g clip-path="url(#bc)"><rect x="40" y="100" width="${suv?232:225}" height="170" fill="url(#film)"/></g><path d="M${suv?272:265} ${belt+3}V250" stroke="#ffb21a" stroke-width="4" stroke-dasharray="9 7"/>`:""}
   <clipPath id="gc"><path d="${c.ws}${c.front}${c.rear}${c.back}"/></clipPath><g clip-path="url(#gc)"><rect x="240" y="50" width="600" height="112" fill="${state.led?"#141b26":"url(#in)"}"/>${seat(c.h[0])}${seat(c.h[1])}<path d="M352 158L366 122" stroke="#5d6d7c" stroke-width="7" stroke-linecap="round"/>${state.led?`<rect x="250" y="50" width="590" height="112" fill="${lc}" opacity=".3"/><path d="M280 ${belt-12}L820 ${belt-13}" stroke="${lc}" stroke-width="7"/>`:""}</g>
   <path d="${c.ws}" fill="#0b1524" fill-opacity=".05"/>
@@ -30,7 +31,7 @@ function draw(){
   <path d="${c.ws}${c.front}${c.rear}${c.back}" fill="none" stroke="#0b1524" stroke-width="3" stroke-linejoin="round"/>
   <path d="${c.seams}" fill="none" stroke="#0b1524" stroke-opacity=".45" stroke-width="2"/><path d="${c.line}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/>
   <path d="M296 160L318 146H338L334 163H300Z" fill="${state.tux?"#0c1016":color}" stroke="#0b1524" stroke-opacity=".6" stroke-width="2"/>
-  <rect x="505" y="178" width="34" height="7" rx="3.5" fill="#0b1524" opacity=".5"/><path d="M72 196C86 188 104 186 122 186L112 204C96 208 80 208 70 206Z" fill="#fdf6df" stroke="#0b1524" stroke-opacity=".5"/><path d="M850 186L826 184L822 202L851 206Z" fill="#c4262e"/>
+  <rect x="503" y="176" width="38" height="9" rx="4.5" fill="${state.chrome?"#0c1016":"#e3e9ee"}" stroke="#0b1524" stroke-opacity=".5"/><path d="M72 196C86 188 104 186 122 186L112 204C96 208 80 208 70 206Z" fill="#fdf6df" stroke="#0b1524" stroke-opacity=".5"/><path d="M850 186L826 184L822 202L851 206Z" fill="#c4262e"/>${state.smoke?`<path d="M72 196C86 188 104 186 122 186L112 204C96 208 80 208 70 206ZM850 186L826 184L822 202L851 206Z" fill="#0a0d12" opacity=".68"/>`:""}
   ${state.led?`<ellipse cx="455" cy="301" rx="170" ry="9" fill="${lc}" filter="url(#glow)" opacity=".9"/>`:""}
   ${state.remote?`<path d="M76 190L0 176V236L72 206Z" fill="url(#beam)"/><g fill="#8fa3b8" opacity=".75"><circle cx="862" cy="246" r="8"/><circle cx="876" cy="236" r="10"/><circle cx="888" cy="221" r="12"/></g>`:""}
   ${state.audio?`<g fill="none" stroke="#ffb21a" stroke-width="5" stroke-linecap="round"><path d="M${suv?560:560} 214a18 18 0 0 1 0 26M${suv?574:574} 205a30 30 0 0 1 0 44M588 196a42 42 0 0 1 0 62"/></g><circle cx="545" cy="227" r="9" fill="#ffb21a"/>`:""}`;
@@ -54,16 +55,16 @@ const check = (k,t,d) => `<label class="chk"><input type="checkbox" name="${k}" 
 const PANELS = {
   wrap:()=>`<fieldset class="seg"><legend>Vehicle</legend>${[["car","Car"],["suv","SUV, van or truck"]].map(([v,l])=>`<label><input type="radio" name="veh" value="${v}" ${state.veh===v?"checked":""}><span>${l}</span></label>`).join("")}</fieldset>
     <fieldset class="paint"><legend>Your paint now</legend>${dots("paint",COLORS.slice(0,5),state.paint)}</fieldset>
-    <fieldset class="paint"><legend>Full wrap</legend>${dots("wrap",[["","No wrap"],...COLORS.slice(1)],state.wrap)}</fieldset>${check("tux","Tuxedo top","Gloss black roof, mirrors and trim")}`,
+    <fieldset class="paint"><legend>Full wrap</legend>${dots("wrap",[["","No wrap"],...COLORS.slice(1)],state.wrap)}</fieldset>${check("tux","Tuxedo top","Gloss black roof, mirrors and trim")}${check("chrome","Chrome delete","Black out the handles and trim")}`,
   tint:tintRows,
-  lights:()=>`<fieldset class="paint"><legend>LED interior</legend>${dots("led",LEDS,state.led)}</fieldset>`,
+  lights:()=>`<fieldset class="paint"><legend>LED interior</legend>${dots("led",LEDS,state.led)}</fieldset>${check("smoke","Headlight and tail light tint","We'll go over what's street legal first")}`,
   extras:()=>check("ppf","Paint protection film","Hood, bumper and fenders")+check("remote","Remote start","Key fob, factory remote or phone")+check("audio","Car audio","Speakers, subs or a new stereo")
 };
 const cname = v => COLORS.find(c=>c[0]===v)[1];
 function items(){
-  const a=[]; if(state.wrap) a.push(`Full wrap, ${cname(state.wrap).toLowerCase()}`); if(state.tux) a.push("Tuxedo top");
+  const a=[]; if(state.wrap) a.push(`Full wrap, ${cname(state.wrap).toLowerCase()}`); if(state.tux) a.push("Tuxedo top"); if(state.chrome) a.push("Chrome delete");
   const t=Object.entries({front:"front sides",rear:"rear sides",back:"back window"}).filter(([z])=>state[z]).map(([z,l])=>`${l} ${state[z]}%`); if(t.length) a.push("Tint: "+t.join(", "));
-  if(state.led) a.push(`LED interior, ${LEDS.find(l=>l[0]===state.led)[1].toLowerCase()}`); if(state.ppf) a.push("Paint protection film"); if(state.remote) a.push("Remote start"); if(state.audio) a.push("Car audio"); return a;
+  if(state.led) a.push(`LED interior, ${LEDS.find(l=>l[0]===state.led)[1].toLowerCase()}`); if(state.smoke) a.push("Headlight and tail light tint"); if(state.ppf) a.push("Paint protection film"); if(state.remote) a.push("Remote start"); if(state.audio) a.push("Car audio"); return a;
 }
 function panel(){
   $("#tabs").innerHTML=[["wrap","Wrap"],["tint","Tint"],["lights","Lights"],["extras","Extras"]].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("");
@@ -95,3 +96,6 @@ $("#form").addEventListener("submit",e=>{
 });
 $("#grid").innerHTML = window.PHOTOS.map(([f,a,c])=>`<figure><img src="img/${f}" alt="${a}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("");
 panel(); draw(); verdict(); sync();
+
+$("#subs button").addEventListener("click",e=>{const on=$("#subs").classList.toggle("lit");e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"Turn the lights off":"Turn the lights on"});
+document.querySelectorAll("[data-tabgo]").forEach(a=>a.addEventListener("click",()=>{tab=a.dataset.tabgo;panel();verdict()}));
