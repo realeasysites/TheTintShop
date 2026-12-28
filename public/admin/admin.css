@@ -8,3 +8,4 @@ article{background:#fff;border-radius:6px;padding:18px 20px;margin-bottom:14px}a
 .glass{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.glass span{padding:8px 12px;border-radius:4px;border:1px solid #0b1524;font-weight:600;font-size:.95rem}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.act>*{padding:11px 16px;border-radius:6px;border:1.5px solid #1f4fa8;background:#fff;color:#1f4fa8;font-weight:600;text-decoration:none;cursor:pointer}.act .p{background:#1f4fa8;color:#fff}.act .d{border-color:#b3202a;color:#b3202a;margin-left:auto}
 textarea{width:100%;margin-top:12px;padding:10px;border:1px solid #8295a8;border-radius:6px}:focus-visible{outline:3px solid #ffb21a;outline-offset:2px}
+.glass .it{background:#0b1524;color:#fff}

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Tint Shop | Window Tint, Wraps & Remote Start in Rochester, NY</title>
-<meta name="description" content="Pick your shade, see it on the car and check it against New York law, then get a free quote. Window tint, paint protection, wraps, remote start and car audio at 1455 Jefferson Rd, Rochester, NY.">
+<title>The Tint Shop | Tint, Wraps, PPF, LED & Remote Start in Rochester, NY</title>
+<meta name="description" content="Build your car and get one quote. Wraps, window tint, paint protection, LED interiors, remote start, car audio and building film at 1455 Jefferson Rd, Rochester, NY.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="The Tint Shop | Rochester, NY">
-<meta property="og:description" content="See your tint before you buy it. Pick a shade and get a free quote.">
+<meta property="og:description" content="Build your car, see it change, and get one quote for all of it.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thetintshop.onrender.com/img/og.jpg">
 <link rel="icon" href="img/favicon.png">
@@ -22,7 +22,7 @@
 <header class="top">
   <a class="logo" href="#main"><img src="img/logo.png" width="303" height="67" alt="The Tint Shop"></a>
   <nav aria-label="Main">
-    <a href="#films">Films</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#shop">The shop</a>
+    <a href="#services">Services</a><a href="#films">Tint films</a><a href="#work">Our work</a><a href="#shop">The shop</a>
   </nav>
   <a class="btn call" href="tel:+15852328468">Call <span>585-232-8468</span></a>
 </header>
@@ -31,15 +31,17 @@
 <section class="s s100" id="tint" aria-labelledby="h1">
   <div class="wrap hero">
     <div class="intro">
-      <h1 id="h1">See your tint before you buy&nbsp;it.</h1>
-      <p>Pick the windows and the shade. We'll show you how dark it looks and whether New York allows it, then send the setup over for a free quote.</p>
+      <h1 id="h1">Build your car. Get one&nbsp;quote.</h1>
+      <p>Wrap it, tint it, light it up, protect the paint, start it from your phone. Tap what you want and send us the whole thing.</p>
     </div>
-
     <div class="stage">
-      <svg id="car" viewBox="0 30 900 285" role="img" aria-labelledby="carT"><title id="carT">Car showing the tint you picked</title>
+      <svg id="car" viewBox="0 30 900 290" role="img" aria-labelledby="carT"><title id="carT">Drawing of the car you are building</title>
         <defs>
           <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#b9c8d4"/></linearGradient>
           <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+          <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffb21a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb21a" stop-opacity="0"/></linearGradient>
+          <pattern id="film" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#fff" fill-opacity=".22"/><rect width="5" height="14" fill="#fff" fill-opacity=".5"/></pattern>
+          <filter id="glow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
           <g id="whl"><circle r="51" fill="#14181d"/><circle r="35" fill="#c9d1d8"/><circle r="30" fill="#2a3037"/><g stroke="#c9d1d8" stroke-width="7" stroke-linecap="round"><path d="M0 0V-29M0 0L27.6-9M0 0L17 23.5M0 0L-17 23.5M0 0L-27.6-9"/></g><circle r="7" fill="#eef2f5"/></g>
         </defs>
         <ellipse cx="452" cy="304" rx="410" ry="9" fill="#0b1524" opacity=".22"/>
@@ -48,30 +50,39 @@
       </svg>
       <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
     </div>
-
     <div class="controls">
-      <fieldset class="seg"><legend>Vehicle</legend>
-        <label><input type="radio" name="veh" value="car" checked><span>Car</span></label>
-        <label><input type="radio" name="veh" value="suv"><span>SUV, van or truck</span></label>
-      </fieldset>
-      <fieldset class="paint"><legend>Paint</legend>
-        <label style="--c:#2557b4"><input type="radio" name="paint" value="#2557b4" checked><span>Blue</span></label>
-        <label style="--c:#eef1f3"><input type="radio" name="paint" value="#eef1f3"><span>White</span></label>
-        <label style="--c:#a9b1b8"><input type="radio" name="paint" value="#a9b1b8"><span>Silver</span></label>
-        <label style="--c:#23282e"><input type="radio" name="paint" value="#23282e"><span>Black</span></label>
-        <label style="--c:#b3202a"><input type="radio" name="paint" value="#b3202a"><span>Red</span></label>
-      </fieldset>
-      <div class="rows" id="rows"></div>
-      <a class="btn go" href="#quote" id="useSetup">Get a quote on this setup</a>
-      <p class="fine">Shades are a close guide, not an exact match. Factory glass already blocks some light, so stop in and see real film samples.</p>
+      <div class="tabs" role="group" aria-label="What to change" id="tabs"></div>
+      <div id="panel"></div>
+      <div class="build"><b>Your build</b><ul id="items"></ul></div>
+      <a class="btn go" href="#quote" id="useSetup">Get a quote on this build</a>
+      <p class="fine">It's a drawing, so colors and shades are a guide. Stop in and see the real samples.</p>
     </div>
   </div>
 </section>
 
-<section class="s s70" id="films" aria-labelledby="hf">
+<section class="s s70" id="services" aria-labelledby="hs">
   <div class="wrap">
-    <h2 id="hf">Four films. The difference is heat.</h2>
-    <p class="lead">Two films can look equally dark and feel completely different in July. Here's how ours compare.</p>
+    <h2 id="hs">Tint is the name. It isn't all we do.</h2>
+    <div class="svc">
+      <article class="half"><img src="img/n-pink.jpg" width="720" height="720" alt="Acura wrapped in metallic pearl pink inside the shop" loading="lazy">
+        <div><h3>Full color wraps</h3><p>Change the color without touching the paint. This one's metallic pearl pink.</p><a href="#quote" data-svc="Wrap or graphics">Quote a wrap</a></div></article>
+      <article class="half"><img src="img/n-escalade.jpg" width="960" height="720" alt="White Cadillac Escalade with gloss black roof, pillars and trim" loading="lazy">
+        <div><h3>The tuxedo</h3><p>Roof, spoiler, mirrors and window trim in gloss black. It's one of our most common installs on Escalades, Tahoes and Expeditions.</p><a href="#quote" data-svc="Wrap or graphics">Quote a tuxedo</a></div></article>
+      <article class="half"><img src="img/n-led.jpg" width="720" height="900" alt="Rainbow LED light strip glowing across a car door panel" loading="lazy">
+        <div><h3>LED interior kits</h3><p>10 or 18 pieces across the doors, dash and floor. Change the color from a button or your phone.</p><a href="#quote" data-svc="LED interior">Quote LED lights</a></div></article>
+      <article class="half"><img src="img/mustang.jpg" width="1191" height="538" alt="White Mustang at the drag strip wearing The Tint Shop graphics" loading="lazy">
+        <div><h3>Custom graphics and fleets</h3><p>Decals, stripes and company lettering. Bring us the idea and we'll draw it, cut it and put it on.</p><a href="#quote" data-svc="Wrap or graphics">Quote graphics</a></div></article>
+      <article><h3>Paint protection film</h3><p>Clear film on the hood, bumper, fenders and mirrors, so road salt and gravel hit the film and not your paint.</p><a href="#quote" data-svc="Paint protection film">Quote paint protection</a></article>
+      <article><h3>Remote start and alarms</h3><p>Get in a warm car. Start it from a key fob, your factory remote or your phone.</p><a href="#quote" data-svc="Remote start or alarm">Quote a remote start</a></article>
+      <article><h3>Car audio</h3><p>Speakers, subwoofers and stereos, picked for your car and wired in clean.</p><a href="#quote" data-svc="Car audio">Quote audio</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="s s50" id="films" aria-labelledby="hf">
+  <div class="wrap">
+    <h2 id="hf">And yes, we tint. Cars, homes and buildings.</h2>
+    <p class="lead">Two car films can look equally dark and feel completely different in July. The difference is heat.</p>
     <div class="films" role="table" aria-label="Film comparison">
       <div role="row" class="fh"><span role="columnheader">Film</span><span role="columnheader">Heat rejection</span><span role="columnheader">Good to know</span></div>
       <div role="row"><b role="rowheader">Standard</b><span role="cell" class="heat" data-n="1">Low</span><span role="cell">Dyed charcoal film. The affordable way to get the look and the privacy.</span></div>
@@ -79,51 +90,27 @@
       <div role="row"><b role="rowheader">3M Color Stable</b><span role="cell" class="heat" data-n="2">Medium</span><span role="cell">True black, guaranteed not to turn purple. No metal in the film.</span></div>
       <div role="row"><b role="rowheader">3M Crystalline</b><span role="cell" class="heat" data-n="3">Highest</span><span role="cell">The most heat rejection we sell, and it can go on nearly clear. Blocks 99.9% of UV.</span></div>
     </div>
-  </div>
-</section>
-
-<section class="s s50" id="services" aria-labelledby="hs">
-  <div class="wrap">
-    <h2 id="hs">Tint is the name. It isn't all we do.</h2>
-    <div class="svc">
-      <article class="big">
-        <img src="img/mustang.jpg" width="1191" height="538" alt="White Mustang at the drag strip wearing The Tint Shop graphics" loading="lazy">
-        <div><h3>Wraps and graphics</h3><p>Stripes, flames, color changes and full fleet lettering. That's our own name on the Mustang.</p><a href="#quote" data-svc="Wrap or graphics">Quote a wrap</a></div>
-      </article>
-      <article>
-        <h3>Remote start</h3><p>Get in a warm car. Start it from a key fob, your factory remote or your phone, with security built in if you want it.</p><a href="#quote" data-svc="Remote start or alarm">Quote a remote start</a>
-      </article>
-      <article>
-        <h3>Paint protection film</h3><p>Clear film over the hood, bumper, fenders and mirrors, so road salt and gravel hit the film and not your paint.</p><a href="#quote" data-svc="Paint protection film">Quote paint protection</a>
-      </article>
-      <article>
-        <h3>Car audio</h3><p>Speakers, subwoofers and stereos, picked for your car and wired in clean.</p><a href="#quote" data-svc="Car audio">Quote audio</a>
-      </article>
-      <article class="pic">
-        <img src="img/home.jpg" width="1024" height="680" alt="Living room with large tinted windows looking out on trees" loading="lazy">
-        <div><h3>Homes</h3><p>Cut the heat and glare, stop the couch from fading, or add privacy and security film.</p><a href="#quote" data-svc="Home windows">Quote my house</a></div>
-      </article>
-      <article class="pic">
-        <img src="img/sunroom-install.jpg" width="345" height="245" alt="Two installers on ladders applying film to a curved glass atrium" loading="lazy">
-        <div><h3>Offices, stores and schools</h3><p>Frosted and decorative film, sun control, storefront graphics, safety and anti-graffiti film.</p><a href="#quote" data-svc="Commercial building">Quote my building</a></div>
-      </article>
+    <div class="svc bld">
+      <article class="pic"><img src="img/home.jpg" width="1024" height="680" alt="Living room with large tinted windows looking out on trees" loading="lazy"><div><h3>Homes</h3><p>Cut the heat and glare, stop the couch from fading, or add privacy and security film.</p><a href="#quote" data-svc="Home windows">Quote my house</a></div></article>
+      <article class="pic"><img src="img/sunroom-install.jpg" width="345" height="245" alt="Two installers on ladders applying film to a curved glass atrium" loading="lazy"><div><h3>Offices, stores and schools</h3><p>Frosted and decorative film, sun control, storefront graphics, safety and anti-graffiti film.</p><a href="#quote" data-svc="Commercial building">Quote my building</a></div></article>
     </div>
   </div>
 </section>
 
 <section class="s s35" id="work" aria-labelledby="hw">
   <div class="wrap">
-    <h2 id="hw">Custom designed by the Tint Shop.</h2>
-    <p class="lead">Plenty of shops can tint a window. We've been cutting artwork into the glass for years. A few from the album:</p>
+    <h2 id="hw">Through the shop lately, and a few classics.</h2>
+    <p class="lead">We were cutting artwork into rear windows long before LED kits. Some of the old ones still hold up.</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section class="s s20" id="shop" aria-labelledby="hj">
+  <div class="wrap"><img class="front" src="img/n-front.jpg" width="960" height="440" alt="The Tint Shop building on Jefferson Road, dark exterior with a large white Tint Shop sign" loading="lazy"></div>
   <div class="wrap shop">
     <div class="jay">
       <h2 id="hj">Jay won the North American Tint Off in 1998. Then he opened a shop.</h2>
-      <p>Jay Bernunzio started The Tint Shop here in Rochester, and more than 20 years later it's still a local shop. You'll find us on Jefferson Road, working on cars, homes, schools, offices and government buildings.</p>
+      <p>Jay Bernunzio started The Tint Shop here in Rochester, and more than 20 years later the shop has had days with 50 vehicles on the schedule. 16K people follow the work on Facebook.</p>
       <blockquote><p>Could not possibly be more satisfied with the work that the Tint Shop did for me. Professional, personable, and completely committed to supplying a quality product at an extremely fair cost.</p><cite>Robert Hoffarth, Google review</cite></blockquote>
       <blockquote><p>I was able to chat with them on a Sunday on Facebook and they answered any and all of my questions.</p><cite>Theresa Matteson, Google review</cite></blockquote>
       <blockquote><p>Dom and Chris were exceptional!!! Tint looks great!!!!!</p><cite>C. Logan, Google review</cite></blockquote>
@@ -141,9 +128,9 @@
     <form id="form" novalidate>
       <h2 id="hq">Get a free quote.</h2>
       <div class="setup" id="setup" hidden></div>
-      <label>What do you need?
+      <label id="svcL">What do you need?
         <select name="service" id="service">
-          <option>Vehicle window tint</option><option>Paint protection film</option><option>Wrap or graphics</option><option>Remote start or alarm</option><option>Car audio</option><option>Home windows</option><option>Commercial building</option>
+          <option>Vehicle window tint</option><option>Wrap or graphics</option><option>LED interior</option><option>Paint protection film</option><option>Remote start or alarm</option><option>Car audio</option><option>Home windows</option><option>Commercial building</option>
         </select></label>
       <label id="vehL"><span id="vehT">Year, make and model</span><input name="vehicle" id="vehicle" placeholder="2021 Honda Civic" autocomplete="off"></label>
       <div class="two">
