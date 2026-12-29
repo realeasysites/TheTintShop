@@ -17,4 +17,12 @@ const get=e=>leads.find(l=>l.id==e.target.closest("article")?.dataset.id);
 document.addEventListener("click",e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}
  if(e.target.className==="d"){if(e.target.textContent==="Delete"){e.target.textContent="Tap again to delete";return} const l=get(e);leads=leads.filter(x=>x!==l);save();render()}});
 document.addEventListener("change",e=>{const l=get(e);if(!l)return;if(e.target.tagName==="SELECT"){l.status=e.target.value;save();render()}else{l.own=e.target.value;save()}});
-render();
+// Demo login. Keeps casual visitors out of sample data; the real site checks the password on the server.
+const KEY="fdb6a2a1d92cf77a9df7b8c73e190cbc421873bdf8a74e257282162c51c55ccf";
+const open_=()=>{$("#login").hidden=true;$("#app").hidden=false;$("#out").hidden=false;render()};
+const seen=()=>{try{return sessionStorage.getItem("tts")===KEY}catch{return false}};
+$("#login").addEventListener("submit",async e=>{e.preventDefault();
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("#pw").value)), x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,"0")).join("");
+  if(x===KEY){try{sessionStorage.setItem("tts",KEY)}catch{}open_()}else{$("#bad").textContent="That password didn't work. Check it and try again.";$("#pw").select()}});
+$("#out").addEventListener("click",()=>{try{sessionStorage.removeItem("tts")}catch{}location.reload()});
+if(seen()) open_(); else $("#pw").focus();

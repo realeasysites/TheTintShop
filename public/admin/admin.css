@@ -10,3 +10,4 @@ article{background:#fff;border-radius:6px;padding:18px 20px;margin-bottom:14px}a
 textarea{width:100%;margin-top:12px;padding:10px;border:1px solid #8295a8;border-radius:6px}:focus-visible{outline:3px solid #ffb21a;outline-offset:2px}
 .glass .it{background:#0b1524;color:#fff}
 .day{font-weight:700;background:#e6e1ff;display:inline-block;padding:8px 12px;border-radius:4px}
+[hidden]{display:none!important}#login{max-width:360px;margin:12vh auto;padding:0 20px;display:grid;gap:10px}#login label{font-weight:600}#login input{font:inherit;padding:13px;border:1.5px solid #5f7185;border-radius:6px}#login button{padding:13px;border:0;border-radius:6px;background:#1f4fa8;color:#fff;font-weight:700;cursor:pointer}#bad{margin:0;color:#b3202a;font-weight:600}#out{border:0;background:none;color:#1f4fa8;text-decoration:underline;cursor:pointer;padding:8px}
