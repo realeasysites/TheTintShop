@@ -78,3 +78,4 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;padding:
 @media(max-width:860px){.bgs::after{background:linear-gradient(#0a0b108c,#0a0b1040 45%,#0a0b1000 60%,#0a0b10b3 88%)}}
 .top{transition:background .25s}.top.solid{background:#12131c}
 .hero .say{background:linear-gradient(#0a0b1000,#0a0b108c 75%)}
+.hint{margin-top:10px;color:#4d5166}.days input:checked+span{background:var(--led)}
