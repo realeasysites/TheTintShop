@@ -11,3 +11,5 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   btn.forEach((b,i)=>b.addEventListener("click",()=>scrollTo({top:sec.offsetTop+span()*(i+.5)/btn.length,behavior:still?"auto":"smooth"})));
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){img.forEach(x=>x.loading="eager");o.disconnect()}},{rootMargin:"800px"}).observe(sec); }
 $(".rocker").addEventListener("click",e=>{const b=e.currentTarget,on=$("#subs").classList.toggle("lit");b.setAttribute("aria-checked",on)});
+// solid menu bar once you're past the dark photo sections
+{ const t=$(".top"), w=$(".switch"); const f=()=>t.classList.toggle("solid",w.getBoundingClientRect().bottom<70); addEventListener("scroll",f,{passive:true}); f(); }
