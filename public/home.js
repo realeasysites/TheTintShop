@@ -11,8 +11,3 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   btn.forEach((b,i)=>b.addEventListener("click",()=>scrollTo({top:sec.offsetTop+span()*(i+.5)/btn.length,behavior:still?"auto":"smooth"})));
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){img.forEach(x=>x.loading="eager");o.disconnect()}},{rootMargin:"800px"}).observe(sec); }
 $(".rocker").addEventListener("click",e=>{const b=e.currentTarget,on=$("#subs").classList.toggle("lit");b.setAttribute("aria-checked",on)});
-// builder teaser
-{ const base={veh:"suv",paint:"#eef1f3",wrap:"",tux:true,chrome:true,smoke:false,led:"",ppf:false,remote:false,audio:false,front:0,rear:20,back:20};
-  const looks=[{},{wrap:"#1f7a4d",led:"#21d07a",smoke:true},{veh:"car",wrap:"#eba3bd",rear:70,led:"#ff3b6b"},{veh:"car",paint:"#23282e",tux:false,rear:70,led:"rainbow",remote:true}]; let i=0;
-  const show=()=>{$("#demo").innerHTML=carSVG({...base,...looks[i]})}; show();
-  if(!still) setInterval(()=>{i=(i+1)%looks.length;show()},2600); }

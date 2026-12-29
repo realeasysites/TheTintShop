@@ -2,10 +2,10 @@ const H=36e5, now=Date.now(), $=s=>document.querySelector(s), esc=s=>String(s??"
 const ST=["New","Quoted","Booked","Done"], OP={70:.24,50:.44,35:.62,20:.8,5:.96}, Z={front:"Front sides",rear:"Rear sides",back:"Back window"};
 let mine=[]; try{mine=JSON.parse(localStorage.getItem("tintshop-demo")||"[]")}catch{}
 let leads=[...mine,
- {id:1,at:now-1.2*H,status:"New",items:["Tuxedo top","Tint: rear sides 20%, back window 20%","Remote start"],vehicle:"2023 Chevy Tahoe",name:"Sample: Dana R.",phone:"585-555-0142",reach:"Text",notes:"Any chance for Saturday?"},
+ {id:1,at:now-1.2*H,status:"New",items:["Tuxedo or chrome delete","Window tint","Remote start"],vehicle:"2023 Chevy Tahoe",name:"Sample: Dana R.",phone:"585-555-0142",reach:"Text",notes:"Any chance for Saturday?"},
  {id:2,at:now-5*H,status:"New",service:"Remote start or alarm",vehicle:"2019 Subaru Outback",name:"Sample: Marcus T.",phone:"585-555-0117",reach:"Call",notes:"Want to start it from my phone."},
  {id:3,at:now-28*H,status:"Quoted",service:"Commercial building",vehicle:"Henrietta, about 14 windows",name:"Sample: Priya S.",phone:"585-555-0163",reach:"Call",notes:"Frosted film for two conference rooms."},
- {id:4,at:now-52*H,status:"Booked",items:["Paint protection film","LED interior, blue"],vehicle:"2025 Ford Mustang GT",name:"Sample: Luis G.",phone:"585-555-0188",reach:"Text",notes:""}];
+ {id:4,at:now-52*H,status:"Booked",items:["Paint protection","LED interior"],vehicle:"2025 Ford Mustang GT",name:"Sample: Luis G.",phone:"585-555-0188",reach:"Text",notes:""}];
 let tab="All";
 const ago=t=>{const h=(Date.now()-t)/H;return h<.05?"Just now":h<1?Math.round(h*60)+" min ago":h<24?Math.round(h)+" hr ago":Math.round(h/24)+(h<36?" day ago":" days ago")};
 const save=()=>{try{localStorage.setItem("tintshop-demo",JSON.stringify(leads.filter(l=>l.id>1000)))}catch{}};
